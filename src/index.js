@@ -4,30 +4,11 @@
 // Locally, `wrangler dev` pretends every request is for the first hostname in
 // "routes"; use `npx wrangler dev --host cv.leahcrhunter.com` to test another site.
 
-import { kitchen } from "./kitchen/index.js";
-import { stream } from "./stream/index.js";
-import { logs } from "./logs/index.js";
-
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const folder = env.SITES[url.hostname];
     if (!folder) return env.ASSETS.fetch(request);
-
-    // kitchen.leahcrhunter.com is private and has an /api/: it checks the
-    // login first, then falls back to static files like every other site.
-    if (folder === "kitchen") {
-      return kitchen(request, env, (req) => serveFolder(req, env, folder));
-    }
-    // stream.leahcrhunter.com uses the same password, and passes the live
-    // video through from its origin server.
-    if (folder === "stream") {
-      return stream(request, env, (req) => serveFolder(req, env, folder));
-    }
-    // logs.leahcrhunter.com shows who's watched the stream, behind its own password.
-    if (folder === "logs") {
-      return logs(request, env, (req) => serveFolder(req, env, folder));
-    }
     return serveFolder(request, env, folder);
   },
 };

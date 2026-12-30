@@ -13,20 +13,18 @@ them, picking the folder by hostname.
 | `sites/ocean/`                    | https://ocean.leahcrhunter.com   | The Five Factor Snapshot — a Big Five (OCEAN) self-reflection quiz |
 | `sites/calc/`                     | https://calc.leahcrhunter.com    | Pokémon Champions (VGC) damage calculator — see its [README](sites/calc/README.md) |
 | `sites/pokemon-quiz/`             | https://pokemon.leahcrhunter.com | Which Pokémon Are You? — a branching personality quiz with 1,231 results — see its [README](sites/pokemon-quiz/README.md) |
-| `sites/kitchen/`                  | https://kitchen.leahcrhunter.com | Private project, password protected |
-| `sites/stream/`                   | https://stream.leahcrhunter.com  | Private project, password protected; installable as an app |
-| `sites/logs/`                     | https://logs.leahcrhunter.com    | Private project, password protected; installable as an app |
 
 All plain HTML/CSS/JS — no build step, no dependencies.
+
+The password-protected sites (kitchen, stream, logs on `*.leahcrhunter.com`)
+live in a separate private repo, on their own Worker.
 
 ## How it's wired
 
 ```
 wrangler.jsonc   — the Worker config: hostname → folder map, custom domains
 src/index.js     — ~20 lines: rewrites cv.leahcrhunter.com/x → /cv/x and serves it
-src/kitchen/     — login and /api/ for kitchen.leahcrhunter.com (the one site with a backend)
-migrations/      — D1 database schema (kitchen)
-scripts/         — one-off helpers (kitchen password, Pokémon quiz data generator)
+scripts/         — one-off helpers (Pokémon quiz data generator)
 sites/           — the public files; every folder here is one site
 ```
 
