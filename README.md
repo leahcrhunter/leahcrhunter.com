@@ -14,8 +14,8 @@ them, picking the folder by hostname.
 | `sites/calc/`                     | https://calc.leahcrhunter.com    | Pokémon Champions (VGC) damage calculator — see its [README](sites/calc/README.md) |
 | `sites/pokemon-quiz/`             | https://pokemon.leahcrhunter.com | Which Pokémon Are You? — a branching personality quiz with 1,231 results — see its [README](sites/pokemon-quiz/README.md) |
 | `sites/kitchen/`                  | https://kitchen.leahcrhunter.com | Private project, password protected |
-| `sites/stream/`                   | https://stream.leahcrhunter.com  | Private project, password protected |
-| `sites/logs/`                     | https://logs.leahcrhunter.com    | Private project, password protected |
+| `sites/stream/`                   | https://stream.leahcrhunter.com  | Private project, password protected; installable as an app |
+| `sites/logs/`                     | https://logs.leahcrhunter.com    | Private project, password protected; installable as an app |
 
 All plain HTML/CSS/JS — no build step, no dependencies.
 

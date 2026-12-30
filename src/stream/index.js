@@ -4,10 +4,13 @@
 // hostname, so once signed in, anything that isn't ours is passed through to it.
 // Each viewer's tab checks in to the stream_views table in D1, which
 // logs.leahcrhunter.com reads (src/logs/index.js).
+// It's also an installable app (PWA): the manifest, icons and service worker
+// are public, since browsers fetch them without cookies.
 
 import { hasSession, login, logout } from "../kitchen/auth.js";
 
 const COOKIE = "stream_session";
+const PUBLIC = new Set(["/manifest.webmanifest", "/sw.js", "/icon-180.png", "/icon-192.png", "/icon-512.png"]);
 
 export async function stream(request, env, serveStatic) {
   const url = new URL(request.url);
@@ -16,6 +19,7 @@ export async function stream(request, env, serveStatic) {
   if (path === "/login" && request.method === "POST") return login(request, env, COOKIE);
   if (path === "/login") return serveStatic(request);
   if (path === "/logout") return logout(COOKIE);
+  if (PUBLIC.has(path)) return serveStatic(request);
 
   if (!(await hasSession(request, env, COOKIE))) {
     if (path.startsWith("/watch/")) return Response.json({ error: "signed out" }, { status: 401 });

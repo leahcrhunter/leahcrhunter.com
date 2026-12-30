@@ -2,12 +2,15 @@
 // stream_views table that the stream's heartbeats fill (src/stream/index.js).
 // Has its own password (LOGS_PASSWORD_HASH), since stream viewers know the
 // shared kitchen/stream one.
+// It's also an installable app (PWA): the manifest, icons and service worker
+// are public, since browsers fetch them without cookies.
 
 import { hasSession, login, logout } from "../kitchen/auth.js";
 
 const COOKIE = "logs_session";
 const HASH = "LOGS_PASSWORD_HASH";
 const KEEP_DAYS = 90;
+const PUBLIC = new Set(["/manifest.webmanifest", "/sw.js", "/icon-180.png", "/icon-192.png", "/icon-512.png"]);
 
 export async function logs(request, env, serveStatic) {
   const url = new URL(request.url);
@@ -16,6 +19,7 @@ export async function logs(request, env, serveStatic) {
   if (path === "/login" && request.method === "POST") return login(request, env, COOKIE, HASH);
   if (path === "/login") return serveStatic(request);
   if (path === "/logout") return logout(COOKIE);
+  if (PUBLIC.has(path)) return serveStatic(request);
 
   if (!(await hasSession(request, env, COOKIE, HASH))) {
     if (path.startsWith("/api/")) return Response.json({ error: "signed out" }, { status: 401 });
